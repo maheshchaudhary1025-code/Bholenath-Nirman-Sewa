@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bholenath Nirman Sewa | Construction Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        header {
+            background: #b30000;
+            color: #fff;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-left: 15px;
+        }
+
+        nav {
+            margin-left: auto;
+        }
+
+        nav a {
+            color: #fff;
+            margin-right: 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e') center/cover no-repeat;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 40px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+        }
+
+        section {
+            padding: 50px 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        section h3 {
+            color: #b30000;
+            margin-bottom: 15px;
+            font-size: 26px;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .contact {
+            background: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .contact input,
+        .contact textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        .contact button {
+            background: #b30000;
+            color: #fff;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            display: inline-block;
+            border-radius: 50%;
+            background-color: #d3d3d3;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-social a img {
+            width: 60%;
+            height: 60%;
+            object-fit: contain;
+        }
+
+        footer {
+            background: #222;
+            color: #fff;
+            text-align: center;
+            padding: 50px 15px 15px 15px;
+            margin-top: 40px;
+            position: relative;
+        }
+
+        .whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25d366;
+            color: #fff;
+            padding: 15px 18px;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        header .logo-container {
+            height: 60px;
+            width: 60px;
+            background-color: #d3d3d3;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        header .logo-container img {
+            height: 50px;
+            width: 50px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .contractor-info {
+            background: #fff;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 400px;
+            text-align: center;
+            font-size: 18px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            color: #b30000;
+            font-weight: bold;
+        }
+
+        .thekdar-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: #d3d3d3;
+            overflow: hidden;
+            margin: 15px auto;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .thekdar-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .photo-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .photo-gallery .photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: #d3d3d3;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .photo-gallery .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div style="display:flex; align-items:center; gap:15px;">
+            <div class="logo-container">
+                <img src="logo.png" alt="Bholenath Nirman Sewa Logo">
+            </div>
+            <h1>Bholenath Nirman Sewa</h1>
+        </div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <div class="hero" id="home">
+        <h2>Trusted Construction & Infrastructure Services<br><span style="font-size:24px;">“विश्वास, गुणस्तर र समयमै
+                निर्माण”</span></h2>
+    </div>
+
+    <section id="about">
+        <h3>About Us / हाम्रो बारेमा</h3>
+        <p>Bholenath Nirman Sewa is a reliable construction company providing quality building, infrastructure, and
+            construction support services. We focus on strong construction, skilled manpower, and on-time
+            delivery.<br>भोलेनाथ निर्माण सेवा एक विश्वासिलो निर्माण कम्पनी हो जसले गुणस्तरीय घर, भवन र पूर्वाधार निर्माण
+            तथा समर्थन सेवा प्रदान गर्दछ। हामी बलियो निर्माण, दक्ष manpower र समयमै काम सम्पन्नमा केन्द्रित छौं।</p>
+    </section>
+
+    <div class="contractor-info">
+        Contractor - Chhuni Lal Chaudhary<br>
+        ठेकेदार - छुनिलाल चौधरी
+        <div class="thekdar-photo" onclick="openLightbox('Thekdar.png')">
+            <img src="Thekdar.png" alt="Thekdar">
+        </div>
+    </div>
+
+    <section id="site-photos">
+        <h3>Site Working Photos / साइट कार्य फोटोहरू</h3>
+        <div class="photo-gallery">
+            <div class="photo"><img src="site1.png" alt="Site Photo 1" onclick="openLightbox(this.src)"></div>
+            <div class="photo"><img src="site3.png" alt="Site Photo 3" onclick="openLightbox(this.src)"></div>
+            <div class="photo"><img src="site4.png" alt="Site Photo 4" onclick="openLightbox(this.src)"></div>
+            <div class="photo"><img src="site5.png" alt="Site Photo 5" onclick="openLightbox(this.src)"></div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h3>Our Services / हाम्रो सेवा–सुविधा</h3>
+        <div class="services">
+            <div class="card">🏗️ Building Construction<br><strong>घर तथा भवन निर्माण सेवा</strong></div>
+            <div class="card">🚜 Tractor & Equipment Services<br><strong>ट्र्याक्टर तथा मेसिन भाडा सेवा</strong></div>
+            <div class="card">🧱 Shuttering & Concrete Work<br><strong>सटरिङ, ढलान तथा कन्क्रिट कार्य</strong></div>
+            <div class="card">👷 Skilled & Certified Workers<br><strong>अनुभवी तथा दक्ष कामदार</strong></div>
+            <div class="card">⏱️ On-Time Project Delivery<br><strong>समयमै गुणस्तरीय निर्माण</strong></div>
+            <div class="card">✔️ Quality Materials & Trust<br><strong>गुणस्तरीय सामग्री र विश्वासिलो सेवा</strong></div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h3>Contact Us</h3>
+        <div class="contact">
+            <form>
+                <input type="text" placeholder="Your Name" required>
+                <input type="tel" placeholder="Phone Number" required>
+                <textarea rows="4" placeholder="Your Message"></textarea>
+                <button type="submit">Send Inquiry</button>
+            </form>
+            <p><strong>Phone:</strong></p>
+            <p>📞 <a href="tel:9863120458">9863120458</a></p>
+            <p>📞 <a href="tel:9847800205">9847800205</a></p>
+            <p>📞 <a href="tel:9809836120">9809836120</a></p>
+            <p><strong>Location:</strong> Lamahi, Dang, Nepal</p>
+            <div style="margin-top:15px;">
+                <iframe src="https://www.google.com/maps?q=Lamahi,%20Dang,%20Nepal&output=embed" width="100%"
+                    height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Bholenath Nirman Sewa | All Rights Reserved</p>
+        <div class="footer-social">
+            <a href="https://www.facebook.com/chunnilal.chaudhary.3" target="_blank"><img src="fb.png"
+                    alt="Facebook"></a>
+            <a href="https://www.tiktok.com/@bholenathnirmansewa" target="_blank"><img src="tiktok.png"
+                    alt="TikTok"></a>
+        </div>
+    </footer>
+
+    <a class="whatsapp" href="https://wa.me/9779863120458" target="_blank">💬</a>
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" alt="Enlarged Photo">
+    </div>
+
+    <script>
+        function openLightbox(src) {
+            document.getElementById('lightbox').style.display = 'flex';
+            document.getElementById('lightbox-img').src = src;
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+    </script>
+
+</body>
+
+</html>
